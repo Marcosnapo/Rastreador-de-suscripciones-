@@ -1,0 +1,13 @@
+# Dependencias de Node (para AMBOS frontends)
+frontend/node_modules
+svelte-frontend/node_modules
+
+# Archivos de entorno (¡Contienen secretos!)
+.env
+
+# Logs y archivos de sistema
+*.log
+.DS_Store
+
+# Archivos de configuración del editor
+.vscode/

@@ -1,0 +1,16 @@
+import React from 'react';
+import { Navigate } from 'react-router-dom';
+import useAuthStore from '../store/authStore';
+
+function ProtectedRoute({ children }) {
+  const token = useAuthStore((state) => state.token);
+
+  if (!token) {
+    // Si no hay token, redirige al login
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+export default ProtectedRoute;

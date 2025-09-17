@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:14-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=mydatabase
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d mydatabase"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - SECRET_KEY=este-es-un-secreto-muy-seguro-cambialo-luego
+
+  frontend_react:
+    build: ./frontend
+    restart: always
+    ports:
+      - "5175:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  frontend_svelte: # ¡Este es nuestro nuevo servicio!
+    build: ./svelte-frontend
+    restart: always
+    ports:
+      - "5174:5174" # Usamos el nuevo puerto
+    volumes:
+      - ./svelte-frontend:/app
+      - /app/node_modules
+
+volumes:
+  db-data:

@@ -1,0 +1,9 @@
+services:
+  frontend: # Mantenemos el nombre del servicio, solo cambiamos lo que construye
+    build:
+      context: ./svelte-frontend # <-- ¡CAMBIA ESTO!
+      dockerfile: Dockerfile.prod
+    ports:
+      - "8081:80" # Usamos el mismo puerto 8081 para una prueba justa
+    volumes:
+      - /app/node_modules
